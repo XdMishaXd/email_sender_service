@@ -6,13 +6,13 @@ import (
 	sl "consumer/internal/lib/logger"
 	emailmodel "consumer/internal/models/email_model"
 	"consumer/internal/rabbitmq"
+
 	"context"
 	"encoding/json"
-	"os/signal"
-	"syscall"
-
 	"log/slog"
 	"os"
+	"os/signal"
+	"syscall"
 )
 
 const (
@@ -28,6 +28,10 @@ func main() {
 	cfg := config.MustLoad()
 	log := setupLogger(cfg.Env)
 
+	startServer(ctx, cfg, log)
+}
+
+func startServer(ctx context.Context, cfg *config.Config, log *slog.Logger) {
 	log.Info("starting consumer service", slog.String("env", cfg.Env))
 
 	r, err := rabbitmq.New(cfg.RabbitMQURL)
@@ -60,7 +64,6 @@ func main() {
 				emailMsg.Subject,
 				emailMsg.MessageText+"\nС уважением, \n"+emailMsg.Name,
 			)
-
 			if err != nil {
 				log.Error("failed to send message", sl.Err(err))
 				return

@@ -1,5 +1,5 @@
 env: "prod"
-rabbitmq_url: ""
+rabbitmq_url: "amqp://username:password@rabbitmq:5672/"
 queue_name: "msgQueue"
 http_server:
   address: "0.0.0.0:8082"
