@@ -1,0 +1,7 @@
+env: "prod"
+rabbitmq_url: ""
+queue_name: "msgQueue"
+http_server:
+  address: "0.0.0.0:8082"
+  timeout: 5s
+  idle_timeout: 60s
